@@ -8,9 +8,6 @@
 
 namespace proj172::core {
 
-const long Controller::ARMOR_RELEASE_DELAY = 1000;
-const std::string Controller::ARMOR_RELEASE_MESSAGE = "emergency catapult";
-
 e172::ptr<Ship> Controller::armor() const {
     return m_armor;
 }

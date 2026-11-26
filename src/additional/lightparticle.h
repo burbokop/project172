@@ -8,14 +8,14 @@ namespace proj172::core {
 
 class LightParticle : public e172::Entity {
 public:
-    static const unsigned PIXEL;
-    static const unsigned SQUARE;
-    static const unsigned CIRCLE;
+    static constexpr unsigned PIXEL = 0;
+    static constexpr unsigned SQUARE = 1;
+    static constexpr unsigned CIRCLE = 2;
 
-    static const int DEFAULT_AVERAGE_LIFE_TIME;
-    static const int DEFAULT_LIFE_TIME_DELTA;
+    static constexpr int DEFAULT_AVERAGE_LIFE_TIME = 6000;
+    static constexpr int DEFAULT_LIFE_TIME_DELTA = 4000;
 
-    static const double STOP_MOVING_VELOCITY;
+    static constexpr double STOP_MOVING_VELOCITY = 0.015;
 
 public:
     LightParticle(e172::FactoryMeta &&meta,

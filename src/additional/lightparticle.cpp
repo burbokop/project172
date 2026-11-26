@@ -6,14 +6,8 @@
 
 namespace proj172::core {
 
-const unsigned LightParticle::PIXEL = 0;
-const unsigned LightParticle::SQUARE = 1;
-const unsigned LightParticle::CIRCLE = 2;
 
-const int LightParticle::DEFAULT_AVERAGE_LIFE_TIME = 6000;
-const int LightParticle::DEFAULT_LIFE_TIME_DELTA = 4000;
 
-const double LightParticle::STOP_MOVING_VELOCITY = 0.015;
 
 LightParticle::LightParticle(e172::FactoryMeta &&meta,
                              unsigned shape,

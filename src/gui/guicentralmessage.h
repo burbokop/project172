@@ -7,7 +7,7 @@ namespace proj172::core {
 
 class GUICentralMessage : public GUIMenuElement {
 private:
-    static const unsigned DEFAULT_FLASHING_INTERVAL;
+    static constexpr unsigned DEFAULT_FLASHING_INTERVAL = 500;
 
     e172::ElapsedTimer *flashingTimer = nullptr;
     bool visible;

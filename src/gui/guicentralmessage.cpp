@@ -4,7 +4,6 @@
 
 namespace proj172::core {
 
-const unsigned GUICentralMessage::DEFAULT_FLASHING_INTERVAL = 500;
 
 void GUICentralMessage::start(int flashesRemains, unsigned interval) {
     this->flashesRemains = flashesRemains;

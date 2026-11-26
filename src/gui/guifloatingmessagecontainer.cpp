@@ -7,7 +7,6 @@
 
 namespace proj172::core {
 
-const unsigned GUIFloatingMessageContainer::FLOATING_LIFE_TIME = 1000;
 
 void GUIFloatingMessageContainer::setMessage(GUICentralMessage *value) {
     m_centralMessage = value;

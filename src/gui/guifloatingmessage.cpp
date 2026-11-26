@@ -7,8 +7,6 @@
 namespace proj172::core {
 
 const uint32_t GUIFloatingMessage::DEFAULT_COLOR = 0xFFEF40;
-const int GUIFloatingMessage::DEFAULT_FONT_SIZE = 14;
-const double GUIFloatingMessage::DEFAULT_FLOATING_SPEED = 30.0;
 
 void GUIFloatingMessage::render(e172::Context *context, e172::AbstractRenderer *renderer)
 {

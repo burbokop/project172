@@ -25,7 +25,7 @@ public:
     virtual void render(e172::Context *context, e172::AbstractRenderer *) override {}
 
 private:
-    static const unsigned FLOATING_LIFE_TIME;
+    static constexpr unsigned FLOATING_LIFE_TIME = 1000;
 
     GUICentralMessage *m_centralMessage = nullptr;
     GUIFloatingMessage *m_floatingMessage = nullptr;

@@ -10,8 +10,8 @@ class Camera : public e172::Entity, public e172::PhysicalObject {
     e172::AbstractRenderer::Camera r_cam;
     int m_i = 0;
 protected:
-    static const double STOP_DISTANCE;
-    static const double MAX_SPEED_MULTIPLIER;
+    static constexpr double STOP_DISTANCE = 4;
+    static constexpr double MAX_SPEED_MULTIPLIER = 0.002 * 1000;
 
     e172::ptr<Controller> m_target = nullptr;
 

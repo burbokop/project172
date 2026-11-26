@@ -18,10 +18,10 @@ private:
     bool collision(e172::Context *context, const e172::ptr<Unit> &collider);
 
 private:
-    static const double DEFAULT_HIT_RADIUS;
-    static const int DEFAULT_DAMAGE;
-    static const int DEFAULT_AVERAGE_LIFE_TIME;
-    static const int DEFAULT_LIFE_TIME_DELTA;
+    static constexpr double DEFAULT_HIT_RADIUS = 16.0;
+    static constexpr int DEFAULT_DAMAGE = 4;
+    static constexpr int DEFAULT_AVERAGE_LIFE_TIME = 6000;
+    static constexpr int DEFAULT_LIFE_TIME_DELTA = 4000;
 
     e172::ptr<Unit> m_mother;
     e172::ElapsedTimer *m_destroyTimer = nullptr;

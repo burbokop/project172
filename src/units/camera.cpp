@@ -6,8 +6,6 @@
 
 namespace proj172::core {
 
-const double Camera::STOP_DISTANCE = 4;
-const double Camera::MAX_SPEED_MULTIPLIER = 0.002 * 1000;
 
 e172::ptr<Controller> Camera::target() const {
     return m_target;
