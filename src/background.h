@@ -33,11 +33,11 @@ private:
     void onResolutionChanged(const e172::Vector<std::uint32_t> &resolution);
 
 private:
-    static const double STARS_SLIDING_SPEED;
-    static const double SLIDING_LEGHTH;
+    static constexpr double STARS_SLIDING_SPEED = 400.0;
+    static constexpr double SLIDING_LEGHTH = 0.05;
     static const uint32_t DEFAULT_MAIN_COLOR;
     static const uint32_t DEFAULT_FLASHING_COLOR;
-    static const long DEFAULT_FLASHING_INTERVAL;
+    static constexpr long DEFAULT_FLASHING_INTERVAL = 32;
 
     uint32_t m_mainColor = DEFAULT_MAIN_COLOR;
     std::vector<Star> m_stars;

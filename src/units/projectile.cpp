@@ -6,11 +6,7 @@
 
 namespace proj172::core {
 
-const double Projectile::DEFAULT_HIT_RADIUS = 16.0;
-const int Projectile::DEFAULT_DAMAGE = 4;
 
-const int Projectile::DEFAULT_AVERAGE_LIFE_TIME = 6000;
-const int Projectile::DEFAULT_LIFE_TIME_DELTA = 4000;
 
 bool Projectile::collision(e172::Context* context, const e172::ptr<Unit> &collider) {
     if (!collider->instanceOf<Camera>() && !collider->instanceOf<LightParticle>()

@@ -2,17 +2,42 @@ cmake_minimum_required(VERSION 3.16)
 
 project(project172 VERSION 0.0.5)
 
-if(NOT (CMAKE_CXX_COMPILER_ID STREQUAL "Clang"))
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   add_compile_options(-no-pie)
 endif()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_EXE_LINKER_FLAGS "-Wl,-rpath='${ORIGIN}'")
+if(NOT MSVC)
+  set(CMAKE_EXE_LINKER_FLAGS "-Wl,-rpath='${ORIGIN}'")
+endif()
+
+# MSVC exports nothing from a DLL by default (and then produces no import
+# library to link against).
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 set(DEPENDENCIES_PREFIX "${CMAKE_BINARY_DIR}/dep_prefix")
 
 include(${CMAKE_CURRENT_LIST_DIR}/3rdparty/e172/cmake/utils.cmake)
+
+# Let the normal variables below override option() in subprojects (some of
+# them declare cmake_minimum_required < 3.13, where CMP0077 is OLD).
+set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
+
+# Linting runs cpplint as a build step: skip it if cpplint is not installed.
+if(NOT DEFINED ENABLE_LINT OR ENABLE_LINT)
+  find_program(CPPLINT_PROGRAM cpplint)
+  if(NOT CPPLINT_PROGRAM)
+    message(WARNING "cpplint not found: linting is disabled")
+    set(ENABLE_LINT OFF)
+  endif()
+endif()
+
+# e172_console_impl examples (video_player builds FFmpeg with autoconf/make and
+# links X11/ALSA) are Unix-only.
+if(WIN32)
+  set(ENABLE_EXAMPLES OFF)
+endif()
 
 add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/3rdparty/e172)
 

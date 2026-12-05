@@ -8,9 +8,6 @@
 
 namespace proj172::core {
 
-const double Near::DEFAULT_RADIUS_DELTA = 16;
-const double Near::DEFAULT_RADIUS = 512;
-const double Near::WARP_RADIUS_MILTIPLIER = 8;
 
 Near::Near(e172::FactoryMeta &&meta, Capability *center, double radius, double delta)
     : e172::Entity(std::move(meta))

@@ -26,7 +26,9 @@
 #include <e172/graphics/abstractgraphicsprovider.h>
 #include <e172/impl/sdl/audioprovider.h>
 #include <e172/impl/sdl/eventprovider.h>
+#ifndef _WIN32
 #include <e172/net/linux/networker.h>
+#endif
 #include <e172/net/mem/networker.h>
 #include <iostream>
 #include <thread>
@@ -208,10 +210,18 @@ int main(int argc, const char **argv)
     const auto flags = Flags::parseOrDie(argc, argv);
     std::cout << "flags: " << flags << std::endl;
     switch (flags.mode) {
+#ifdef _WIN32
+    // e172 has no socket networker for Windows yet.
+    case proj172::AppMode::Server:
+    case proj172::AppMode::Client:
+        e172::Debug::fatal("Server and client modes are not supported on Windows");
+        return 1;
+#else
     case proj172::AppMode::Server:
         return server(argc, argv, std::make_shared<e172::LinuxNetworker>());
     case proj172::AppMode::Client:
         return client(argc, argv, std::make_shared<e172::LinuxNetworker>(), flags.displayChart);
+#endif
     case proj172::AppMode::Both:
         return both(argc, argv, flags.displayChart);
     case proj172::AppMode::Mock:

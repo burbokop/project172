@@ -35,8 +35,8 @@ public:
 
 protected:
     static const uint32_t DEFAULT_COLOR;
-    static const int DEFAULT_FONT_SIZE;
-    static const double DEFAULT_FLOATING_SPEED;
+    static constexpr int DEFAULT_FONT_SIZE = 14;
+    static constexpr double DEFAULT_FLOATING_SPEED = 30.0;
 
     e172::ptr<Unit> m_parent;
 

@@ -23,8 +23,8 @@ class Controller : public Capability {
     std::list<e172::ptr<Task>> m_trash;
     void clearTrash();
 protected:
-    static const long ARMOR_RELEASE_DELAY;
-    static const std::string ARMOR_RELEASE_MESSAGE;
+    static constexpr long ARMOR_RELEASE_DELAY = 1000;
+    static inline const std::string ARMOR_RELEASE_MESSAGE = "emergency catapult";
 
     void releaseArmor();
 public:

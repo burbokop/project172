@@ -7,11 +7,8 @@
 
 namespace proj172::core {
 
-const double Background::STARS_SLIDING_SPEED = 400.0;
-const double Background::SLIDING_LEGHTH = 0.05;
 const std::uint32_t Background::DEFAULT_MAIN_COLOR = 0x333353;
 const std::uint32_t Background::DEFAULT_FLASHING_COLOR = 0xff0000;
-const long Background::DEFAULT_FLASHING_INTERVAL = 32;
 
 void Background::flashing(const int &repeats) {
     m_flashingTimer.reset();
